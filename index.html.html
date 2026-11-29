@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinPath Abroad | Student Financial Readiness & Country Checklist</title>
+<style>
+:root{--navy:#142b4a;--blue:#245b91;--teal:#0d9488;--bg:#f4f7fb;--ink:#203047;--muted:#64748b;--line:#dce4ee;--red:#b42318;--amber:#a15c00;--green:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#142b4a,#245b91);color:#fff;padding:28px max(5vw,20px)}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#dbeafe}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #19314a0a}
+h2{font-size:19px;margin:0 0 14px;color:var(--navy)}h3{font-size:16px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px;color:#34465e}
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+small,.hint{color:var(--muted);font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:8px;padding:11px 17px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#e8eef6;color:var(--navy)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{background:#f7fafc;border:1px solid var(--line);padding:14px;border-radius:10px}.metric strong{display:block;font-size:22px;color:var(--navy)}
+.country{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.country h3{margin:0 0 6px}.risk{font-weight:700}.high{color:var(--red)}.medium{color:var(--amber)}.low{color:var(--green)}
+.notice{background:#fff7e8;border-left:4px solid #e6a23c;padding:12px;border-radius:6px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#f7fafc}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:600px){header h1{font-size:23px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><h1>FinPath Abroad</h1><p>Study-abroad financial readiness & country matching assessment</p></header>
+<main>
+<section class="panel">
+<h2>1. Student and course profile</h2>
+<div class="grid">
+<div><label>Student name</label><input id="student" placeholder="Enter student name"></div>
+<div><label>Study level</label><select id="level"><option value="masters">Master's</option><option value="ug">Undergraduate</option></select></div>
+<div><label>Preferred course duration (years)</label><input id="duration" type="number" min="1" max="6" value="2"></div>
+<div><label>Available personal liquid funds (₹ lakh)</label><input id="personal" type="number" min="0" step=".1" value="0"></div>
+<div><label>Sponsor 1 liquid funds (₹ lakh)</label><input id="sponsor1" type="number" min="0" step=".1" value="0"></div>
+<div><label>Sponsor 2 liquid funds (₹ lakh)</label><input id="sponsor2" type="number" min="0" step=".1" value="0"></div>
+<div><label>Other confirmed qualifying liquid funds (₹ lakh)</label><input id="otherLiquid" type="number" min="0" step=".1" value="0"></div>
+<div><label>Sanctioned education loan (₹ lakh)</label><input id="loan" type="number" min="0" step=".1" value="0"></div>
+<div><label>Loan applied / awaiting approval (₹ lakh)</label><input id="pendingLoan" type="number" min="0" step=".1" value="0"></div>
+<div><label>Other / non-liquid assets (₹ lakh)</label><input id="assets" type="number" min="0" step=".1" value="0"></div>
+<div><label>Additional funding confirmation</label><select id="confirmation"><option>Pending</option><option>Confirmed - additional funds available</option><option>Confirmed - sanctioned education loan</option><option>Loan applied / awaiting approval</option><option>No additional funds</option></select></div>
+<div><label>Additional funding details</label><input id="fundingDetails" placeholder="Amount, source, expected date (if known)"></div>
+</div>
+<p class="hint">Enter amounts in INR lakh. Keep liquid funds, sanctioned loans, pending loans and non-liquid assets separate. Pending loans are not treated as confirmed funding.</p>
+<div class="actions"><button onclick="assess()">Generate financial assessment</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+</section>
+<section class="panel" id="output" aria-live="polite">
+<h2>2. Financial summary</h2><p class="hint">Complete the profile and select “Generate financial assessment”.</p>
+</section>
+<section class="panel">
+<h2>3. Financial document readiness checklist</h2>
+<div class="grid">
+<label><input type="checkbox"> Aadhaar and PAN cards</label>
+<label><input type="checkbox"> Employee ID and last 6 months' salary slips</label>
+<label><input type="checkbox"> Business registration (Gumasta) or GST registration, if applicable</label>
+<label><input type="checkbox"> Agriculture income certificate, if applicable</label>
+<label><input type="checkbox"> ITR acknowledgements and computation for latest 2 years</label>
+<label><input type="checkbox"> Net worth certificate and supporting review</label>
+<label><input type="checkbox"> Bank statements and bank balance certificate for last 6 months</label>
+<label><input type="checkbox"> Fixed deposit details and bank certificate</label>
+<label><input type="checkbox"> Recurring deposit details and bank certificate</label>
+<label><input type="checkbox"> PF / GPF / EPF / PPF statements and certificates</label>
+<label><input type="checkbox"> LIC / policies / mutual funds / post office statements with surrender value, if applicable</label>
+<label><input type="checkbox"> Property valuation report, if applicable</label>
+<label><input type="checkbox"> Reference letter and source-of-funds evidence, if applicable</label>
+</div>
+<h3>Final sponsor details</h3>
+<p class="hint">Counselling workflow: record up to two sponsors and verify relationship proof. This blood-relative condition is a FinPath process guideline, not a universal visa rule.</p>
+<div class="grid">
+<div><label>Sponsor 1 name / relationship</label><input placeholder="Name and relationship"></div>
+<div><label>Sponsor 1 annual ITR (₹ lakh)</label><input type="number" min="0" step=".1"></div>
+<div><label>Sponsor 2 name / relationship</label><input placeholder="Name and relationship"></div>
+<div><label>Sponsor 2 annual ITR (₹ lakh)</label><input type="number" min="0" step=".1"></div>
+</div>
+</section>
+
+<section class="panel" id="countryChecklist">
+<h2>5. Student's country-specific preparation checklist</h2>
+<p class="hint">Select the country the student intends to pursue. FinPath will prepare a tailored planning checklist covering funding, financial evidence and follow-up actions. Tick items as they are completed.</p>
+<div class="grid">
+ <div><label>Student's decided destination</label>
+ <select id="checkCountry" onchange="renderCountryChecklist()">
+  <option value="">Choose a country</option>
+  <option value="United States">USA</option>
+  <option value="Canada">Canada</option>
+  <option value="United Kingdom">UK</option>
+  <option value="Australia">Australia</option>
+  <option value="New Zealand">New Zealand</option>
+ </select></div>
+ <div><label>Student's intake</label><input id="intake" placeholder="e.g. September 2027"></div>
+ <div><label>University / institution</label><input id="institution" placeholder="Enter university name"></div>
+ <div><label>Course / programme</label><input id="programme" placeholder="Enter course name"></div>
+</div>
+<div id="countryChecklistOutput" style="margin-top:16px"><p class="hint">Choose a destination to view the relevant checklist.</p></div>
+<div class="actions"><button class="secondary" onclick="printCountryChecklist()">Print / Save checklist as PDF</button></div>
+<p class="hint">Checklist is a planning aid based on FinPath's indicative counselling framework. It is not an official government checklist. Always verify current requirements with the university, lender and official immigration authority.</p>
+</section>
+
+<section class="panel">
+<h2>4. Important student reminders</h2>
+<ul>
+<li>Do not treat education loan amounts as personal or sponsor liquid funds.</li>
+<li>Do not count a loan applied for or awaiting approval as confirmed funding.</li>
+<li>Property and other non-liquid assets are shown separately and are not assumed to be immediately available for tuition or living costs.</li>
+<li>Keep declared funds available. Avoid withdrawals or transfers that could affect financial evidence before a visa decision; consult your counsellor before any transaction.</li>
+<li>Have bank certificates, net worth drafts, source-of-funds evidence and sponsor documents reviewed before finalising.</li>
+</ul>
+<div class="notice">These are indicative planning benchmarks and internal counselling heuristics, not official immigration rules or a prediction of visa approval. Confirm current university costs, lender conditions and destination-specific requirements before proceeding.</div>
+</section>
+</main>
+<footer>FinPath Abroad • Financial planning support for study-abroad decisions • Assessment is indicative and requires counsellor verification.</footer>
+<script>
+const costs={
+"New Zealand":{ug:[12,4,10],masters:[13,1.5,10]},
+"United Kingdom":{ug:[15,3.5,13],masters:[15,1,13]},
+"Canada":{ug:[14,4,16],masters:[16,1.5,16]},
+"United States":{ug:[13,4,15],masters:[15,1.5,15]},
+"Australia":{ug:[20,3.5,20],masters:[18,2,20]}
+};
+const fmt=n=>"₹"+(Number(n)||0).toFixed(1)+" lakh";
+function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
+function assess(){
+ const level=document.getElementById('level').value,dur=num('duration')||1;
+ const personal=num('personal'),s1=num('sponsor1'),s2=num('sponsor2'),other=num('otherLiquid');
+ const liquid=personal+s1+s2+other,loan=num('loan'),pending=num('pendingLoan'),assets=num('assets');
+ const confirmed=liquid+loan;
+ const loanShare=confirmed>0?loan/confirmed:0;
+ const totalLoanDependency=(loan+pending)/(liquid+loan+pending||1);
+ let out=`<h2>2. Financial summary</h2><div class="results">
+ <div class="metric"><span>Personal + sponsor + other liquid funds</span><strong>${fmt(liquid)}</strong></div>
+ <div class="metric"><span>Sanctioned loan (separate)</span><strong>${fmt(loan)}</strong></div>
+ <div class="metric"><span>Loan pending (not confirmed)</span><strong>${fmt(pending)}</strong></div>
+ <div class="metric"><span>Non-liquid assets (separate)</span><strong>${fmt(assets)}</strong></div>
+ </div><p><b>Confirmed funding shown:</b> ${fmt(confirmed)} (liquid funds plus sanctioned loan, shown as separate categories).</p>
+ <p><b>Funding confirmation:</b> ${document.getElementById('confirmation').value}. ${document.getElementById('fundingDetails').value||'No additional details supplied.'}</p>`;
+ out+=`<h2 style="margin-top:22px">3. Country comparison</h2><p class="hint">Indicative annual tuition + living-cost estimates based on the planning benchmarks supplied to FinPath. Estimates are not university quotations.</p>`;
+ for(const [country,c] of Object.entries(costs)){
+  const v=c[level],annual=v[0]+v[2],courseYears=Math.min(6,Math.max(1,dur||v[1])),cost=annual*courseYears;
+  const gap=Math.max(0,cost-confirmed);
+  const loanRatio=cost>0?(loan+pending)/cost:0;
+  let risk='Possible with improvements',cls='medium',why='Review funding gap, fund accessibility and documents.';
+  if(country!=='United Kingdom' && loanRatio>=.35){risk='High financial risk';cls='high';why='Loan dependency is high for this destination under the FinPath counselling model. Strengthen genuine personal/sponsor liquid funds and verify the funding plan.'}
+  else if(country==='United Kingdom' && loanRatio>=.35){risk='Comparatively more flexible';cls='low';why='A higher loan contribution may be considered under this planning model, subject to sanction, lender terms, course costs and current visa requirements.'}
+  else if(gap===0){risk='Financially aligned for estimated cost';cls='low';why='The estimated funding target is covered by the funds entered. Confirm that each source is acceptable, accessible and properly documented.'}
+  else if(liquid>=cost*.75){risk='Possible with improvements';cls='medium';why='Liquid funds are substantial against the estimate, but there is still a funding gap to resolve.'}
+  else if(country!=='United Kingdom' && loanRatio>0){risk='High financial risk';cls='high';why='The funding plan relies on borrowing while liquid funds are below the planning target. Rework the funding mix before proceeding.'}
+  out+=`<div class="country"><h3>${country}</h3><p>Estimated total cost (${courseYears} year${courseYears>1?'s':''}): <b>${fmt(cost)}</b> · Tuition/year: ${fmt(v[0])} · Living/year: ${fmt(v[2])}</p><p>Estimated funding gap against confirmed funds: <b>${fmt(gap)}</b></p><p class="risk ${cls}">${risk}</p><p>${why}</p></div>`;
+ }
+ out+=`<div class="notice"><b>Loan-risk rule:</b> A high loan contribution is flagged as high financial risk for USA, Canada, Australia and New Zealand in this counselling model. The UK is treated as comparatively more flexible. Loan amounts are never added to personal/sponsor liquid funds. A pending loan is not confirmed funding.</div>`;
+ document.getElementById('output').innerHTML=out;
+}
+function resetForm(){document.querySelectorAll('input').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=x.type==='number'?'0':''});document.getElementById('duration').value=2;document.getElementById('level').value='masters';document.getElementById('confirmation').value='Pending';document.getElementById('output').innerHTML='<h2>2. Financial summary</h2><p class="hint">Complete the profile and select “Generate financial assessment”.</p>'}
+
+const countryChecklists = {
+ "United States": {
+  title:"USA — financial and document preparation",
+  intro:"Focus on demonstrating credible funding for the university's I-20 process and the first-year amount, while also planning for the full programme.",
+  groups:[
+   ["Funding plan",["Confirm the university's official I-20 cost estimate and payment deadlines.","Identify genuine personal and sponsor liquid funds separately from education loans.","Check that funds available for the first-year I-20 requirement are documented and accessible.","Show the remaining programme funding plan, including any realistic future funding source.","Keep sanctioned loan amount separate; do not count a loan application as approved funding."]],
+   ["Sponsor and income evidence",["Confirm sponsor identity, relationship and willingness to fund the student.","Collect sponsor PAN/Aadhaar or other accepted identity documents.","Collect latest two years' ITR acknowledgements and income computations, where relevant.","Collect employment proof and recent salary slips, or business registration and income evidence, as applicable.","Prepare source-of-funds evidence for large credits or recent deposits."]],
+   ["Bank and asset evidence",["Collect bank statements and bank balance certificates for the required period as advised by the university/counsellor.","Collect FD/RD certificates and terms, if being used as funding evidence.","Collect PF/EPF/PPF, investment or insurance statements only where relevant and acceptable.","Prepare loan sanction letter and disbursement conditions, if applicable.","Keep property and other non-liquid assets listed separately; do not present them as immediately available cash."]],
+   ["University and visa preparation",["Obtain admission letter and review tuition deposit requirements.","Request and carefully review the I-20 after submitting the university's financial documents.","Check SEVIS fee, DS-160 and appointment requirements on official sources.","Prepare academic, identity and financial documents for the visa interview.","Practise explaining study plans, funding sources and post-study intentions truthfully."]]
+  ]
+ },
+ "Canada":{
+  title:"Canada — financial and document preparation",
+  intro:"Focus on a well-documented funding plan, sufficient accessible funds and clear evidence of the source of funds. Requirements vary by application stream and change over time.",
+  groups:[
+   ["Funding plan",["Confirm the university's tuition invoice and payment deadlines.","Prepare a year-by-year tuition and living-cost estimate for the programme.","Aim for a strong liquid-funding position; FinPath's internal planning benchmark is 75–80% liquid funding, not an official rule.","Show education loan separately from personal and sponsor liquid funds.","Do not count a loan application as confirmed funding; record sanction and disbursement status."]],
+   ["Sponsor and income evidence",["Confirm sponsor identity, relationship and consent to sponsor.","Collect sponsor identity documents and relationship proof.","Collect latest two years' ITR acknowledgements and computations, where relevant.","Collect salary slips/employment proof or business registration and income records, as applicable.","Explain source of funds and any significant recent deposits."]],
+   ["Bank and asset evidence",["Collect bank statements and balance certificates for the required period.","Collect FD/RD certificates and evidence of ownership and accessibility.","Collect PF/EPF/PPF, mutual fund, LIC or post-office statements if relevant and accepted.","Collect property valuation and movable-asset evidence as supplementary context, not as liquid funds.","Obtain loan sanction letter and lender terms if a loan is part of the plan."]],
+   ["Study permit and institution",["Review the current study permit document list and eligibility on the official IRCC website.","Check whether a PAL/TAL or an exemption applies to the student's situation and intake.","Confirm the institution and programme meet current study permit requirements.","Prepare letter of acceptance, tuition payment proof and required forms.","Prepare a clear study plan and consistent supporting evidence."]]
+  ]
+ },
+ "United Kingdom":{
+  title:"UK — financial and document preparation",
+  intro:"A loan may form a larger part of the funding mix under FinPath's planning approach, but the student must still meet current course, lender and UK visa financial requirements.",
+  groups:[
+   ["Funding plan",["Confirm tuition fee, deposit paid and outstanding tuition from the university CAS information.","Calculate the required living-cost amount using current official UKVI rules for the student's location and course duration.","Record personal/sponsor funds and sanctioned loan as separate sources.","If using a loan, obtain the formal sanction letter and check the amount, disbursement conditions and permitted use.","Do not rely on a pending loan approval as confirmed funds."]],
+   ["Financial evidence",["Check whether the student will use a qualifying education loan or bank-held funds under current UKVI rules.","If relying on bank funds, verify account ownership, required holding period and acceptable evidence under current rules.","Collect sponsor consent and relationship evidence if funds are held by a parent or other permitted person.","Prepare bank statements, loan documents and tuition payment receipts as applicable.","Ensure names, amounts, dates and source of funds are consistent across documents."]],
+   ["University and visa preparation",["Obtain the CAS and check all details carefully.","Confirm the course, tuition fees and payments shown on the CAS.","Check current Student visa financial requirements and document rules on GOV.UK.","Prepare TB test, ATAS or other documents only if applicable to the student's course/nationality.","Complete the visa application and book biometrics using the official process."]]
+  ]
+ },
+ "Australia":{
+  title:"Australia — financial and document preparation",
+  intro:"Prepare a coherent and well-evidenced financial capacity file. Check the current Department of Home Affairs evidence requirements for the student's exact circumstances.",
+  groups:[
+   ["Funding plan",["Confirm the university's tuition estimate and payment schedule.","Prepare tuition and living-cost calculations for the intended study period.","Identify accessible liquid funds and document their ownership and source.","Show sanctioned education loan separately; high loan dependence is flagged as higher financial risk in FinPath's internal model.","Keep property and other non-liquid assets separate from funds immediately available for expenses."]],
+   ["Sponsor and income evidence",["Confirm sponsor identity, relationship and consent.","Collect sponsor identity and relationship evidence.","Collect latest two years' ITR acknowledgements and computations, where relevant.","FinPath internal planning benchmark: sponsor ITR of approximately ₹15 lakh annually, potentially combining up to two sponsors; this is not an official visa threshold.","Collect employment, salary or business income evidence and explain source of funds."]],
+   ["Bank and supporting evidence",["Collect bank statements and bank certificates for the required period.","Collect FD/RD certificates and evidence that funds are accessible.","Collect PF/EPF/PPF, investments or insurance statements if relevant and accepted.","Collect loan sanction documents and lender disbursement details, if applicable.","Collect property valuation and other asset records as supplementary evidence."]],
+   ["Visa and student preparation",["Check current financial capacity evidence rules on the Australian Department of Home Affairs website.","Prepare Confirmation of Enrolment (CoE) and tuition payment evidence.","Prepare Genuine Student (GS) responses and supporting evidence.","Check OSHC coverage and other applicable requirements.","Ensure all statements and declarations are accurate and consistent."]]
+  ]
+ },
+ "New Zealand":{
+  title:"New Zealand — financial and document preparation",
+  intro:"Build a transparent funding plan for tuition and living costs and verify the current Immigration New Zealand evidence rules.",
+  groups:[
+   ["Funding plan",["Confirm tuition fees and payment deadlines with the education provider.","Prepare tuition and living-cost estimates for the intended programme and period.","Identify accessible liquid funds and document the source and ownership.","Show sanctioned education loan separately; high loan dependence is flagged as higher financial risk in FinPath's internal model.","Keep non-liquid assets separate and do not assume they can directly pay study costs."]],
+   ["Sponsor and income evidence",["Confirm sponsor identity, relationship and willingness to support the student.","Collect sponsor identity documents and relationship proof.","Collect latest two years' ITR acknowledgements and computations, where relevant.","FinPath internal planning benchmark: sponsor ITR of approximately ₹12 lakh annually, potentially combining up to two sponsors; this is not an official visa threshold.","Collect employment or business income evidence and explain any large deposits."]],
+   ["Bank and asset evidence",["Collect bank statements and bank balance certificates for the required period.","Collect FD/RD certificates and proof of accessibility.","Collect PF/EPF/PPF, investments or insurance statements if relevant and accepted.","Obtain loan sanction letter and disbursement details if a loan is part of the plan.","Collect property valuation and other asset records as supplementary evidence only."]],
+   ["Visa and student preparation",["Check current student visa financial evidence rules on the Immigration New Zealand website.","Prepare offer of place and tuition payment evidence as applicable.","Prepare evidence of funds for living costs and outward travel as currently required.","Prepare medical, police and insurance documents if required for the student's case.","Ensure the source and availability of funds can be clearly explained."]]
+  ]
+ }
+};
+function renderCountryChecklist(){
+ const country=document.getElementById('checkCountry').value, target=document.getElementById('countryChecklistOutput');
+ if(!country){target.innerHTML='<p class="hint">Choose a destination to view the relevant checklist.</p>';return;}
+ const data=countryChecklists[country];let html=`<h3>${data.title}</h3><p>${data.intro}</p>`;
+ data.groups.forEach((g,i)=>{html+=`<h3>${g[0]}</h3><div class="grid">`;g[1].forEach((item,j)=>{html+=`<label style="font-weight:400"><input type="checkbox" class="country-task"> ${item}</label>`;});html+='</div>';});
+ target.innerHTML=html;
+}
+function printCountryChecklist(){
+ const country=document.getElementById('checkCountry').value;
+ if(!country){alert('Please choose a country first.');return;}
+ const tasks=[...document.querySelectorAll('#countryChecklistOutput input.country-task')];
+ const done=tasks.filter(x=>x.checked).length;
+ const student=document.getElementById('student').value||'Student';
+ const university=document.getElementById('institution').value||'Not specified';
+ const course=document.getElementById('programme').value||'Not specified';
+ const intake=document.getElementById('intake').value||'Not specified';
+ const w=window.open('','_blank');
+ if(!w){alert('Please allow pop-ups to print the checklist.');return;}
+ w.document.write('<html><head><title>FinPath Abroad - Student Checklist</title><style>body{font:14px Arial;padding:25px;color:#203047}h1,h2{color:#142b4a}li{margin:8px 0}.meta{line-height:1.8}</style></head><body>');
+ w.document.write('<h1>FinPath Abroad</h1><h2>'+country+' Student Preparation Checklist</h2>');
+ w.document.write('<div class="meta"><b>Student:</b> '+student+'<br><b>University:</b> '+university+'<br><b>Course:</b> '+course+'<br><b>Intake:</b> '+intake+'<br><b>Progress:</b> '+done+' of '+tasks.length+' items checked</div>');
+ w.document.write(document.getElementById('countryChecklistOutput').innerHTML);
+ w.document.write('<p><i>Planning checklist only. Verify current official requirements for the student's circumstances.</i></p></body></html>');
+ w.document.close();w.focus();w.print();
+}
+
+</script>
+</body></html>
